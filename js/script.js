@@ -463,11 +463,31 @@ function showNikolauslaufErgebnisse(ergebnisse) {
         if (g.members.length === 1) lookup[norm(g.members[0])] = g;
     });
 
-    const sorted = ergebnisse.slice().sort((a, b) => b.Runden - a.Runden);
-    // Gleiche Rundenzahl = gleicher Platz (1, 1, 3, ...)
-    sorted.forEach((r, i) => {
-        r.platz = (i > 0 && r.Runden === sorted[i - 1].Runden) ? sorted[i - 1].platz : i + 1;
+    // Spalten tolerant lesen (Groß-/Kleinschreibung egal, "Platz" oder "Platzierung")
+    const field = (row, names) => {
+        const key = Object.keys(row).find(k => names.includes(k.trim().toLowerCase()));
+        return key === undefined ? '' : String(row[key]).trim();
+    };
+    const rows = ergebnisse.map(row => {
+        const runden = parseInt(field(row, ['runden']), 10);
+        const platz = parseInt(field(row, ['platz', 'platzierung']), 10);
+        return {
+            Team: field(row, ['team']),
+            Runden: isNaN(runden) ? null : runden,
+            manuell: isNaN(platz) ? null : platz
+        };
+    }).filter(r => r.Team && (r.Runden !== null || r.manuell !== null));
+
+    // 1. Manuell platzierte Teams (Spalte "Platz") zuerst, in angegebener Reihenfolge
+    // 2. Rest nach Runden; gleiche Rundenzahl = gleicher Platz, Zählung schließt an
+    const manual = rows.filter(r => r.manuell !== null).sort((a, b) => a.manuell - b.manuell);
+    const rest = rows.filter(r => r.manuell === null).sort((a, b) => (b.Runden || 0) - (a.Runden || 0));
+    manual.forEach(r => { r.platz = r.manuell; });
+    const offset = manual.length ? Math.max(manual.length, manual[manual.length - 1].manuell) : 0;
+    rest.forEach((r, i) => {
+        r.platz = (i > 0 && r.Runden === rest[i - 1].Runden) ? rest[i - 1].platz : offset + i + 1;
     });
+    const sorted = manual.concat(rest);
 
     const countEl = document.getElementById('participant-count');
     if (countEl) countEl.textContent = `${sorted.length} Teams/Einzelstarter gewertet`;
@@ -482,7 +502,7 @@ function showNikolauslaufErgebnisse(ergebnisse) {
             <td>${r.platz}</td>
             <td>${teamCell}</td>
             <td>${members}</td>
-            <td><strong>${r.Runden}</strong></td>
+            <td><strong>${r.Runden === null ? '' : r.Runden}</strong></td>
         </tr>`;
     }).join('');
 }

@@ -205,24 +205,26 @@ function handleDataRequest() {
   return jsonResponse(response);
 }
 
-// Liest das Blatt "Ergebnisse Nikolauslauf" (Spalten: Team | Runden).
+// Liest das Blatt "Ergebnisse Nikolauslauf" und liefert ALLE Spalten
+// (z.B. Team | Runden | Platz) als Objekte – Auswertung passiert auf der Website,
+// damit neue Spalten keine Neu-Bereitstellung erfordern.
 // Blattname wird tolerant gesucht (z.B. auch "Ergebnise Nikolauslauf").
 function getNikolauslaufErgebnisse() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const sheet = ss.getSheets().find(s => /ergebn.*nikolaus/i.test(s.getName()));
   if (!sheet) return [];
 
-  const data = sheet.getDataRange().getValues();
+  const data = sheet.getDataRange().getDisplayValues();
   if (data.length < 2) return [];
-  const headers = data[0].map(h => String(h).trim().toLowerCase());
-  const teamIdx = headers.indexOf('team');
-  const rundenIdx = headers.indexOf('runden');
-  if (teamIdx === -1 || rundenIdx === -1) return [];
+  const headers = data[0].map(h => String(h).trim());
 
   return data.slice(1)
-    .filter(row => String(row[teamIdx]).trim() !== '' && String(row[rundenIdx]).trim() !== '')
-    .map(row => ({ Team: String(row[teamIdx]).trim(), Runden: Number(row[rundenIdx]) }))
-    .filter(r => !isNaN(r.Runden));
+    .filter(row => row.some(c => String(c).trim() !== ''))
+    .map(row => {
+      const obj = {};
+      headers.forEach((h, i) => { if (h) obj[h] = String(row[i]).trim(); });
+      return obj;
+    });
 }
 
 function handleStatusRequest() {
