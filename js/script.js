@@ -77,7 +77,9 @@ async function checkPublishStatus() {
 
         const navTeilnehmer = document.getElementById('nav-teilnehmer');
         if (navTeilnehmer) {
-            navTeilnehmer.classList.toggle('hidden', status !== 'TEILNEHMERLISTE');
+            navTeilnehmer.classList.toggle('hidden', status !== 'TEILNEHMERLISTE' && status !== 'ERGEBNISLISTE');
+            const link = navTeilnehmer.querySelector('a');
+            if (link && status === 'ERGEBNISLISTE') link.textContent = 'Ergebnisse Nikolauslauf';
         }
     } catch (e) {
         console.error('Error checking publish status:', e);
@@ -366,6 +368,12 @@ async function loadParticipants() {
         }
 
         allParticipants = data.data || [];
+
+        if (status === 'ERGEBNISLISTE') {
+            showNikolauslaufErgebnisse(data.ergebnisse || []);
+            return;
+        }
+
         if (allParticipants.length > 0) {
             showParticipants();
         } else {
@@ -419,6 +427,63 @@ function showParticipants() {
             <td>${g.members.join(' &amp; ')}</td>
         </tr>
     `;
+    }).join('');
+}
+
+// ============================================
+// ERGEBNISSE NIKOLAUSLAUF (Runden pro Team)
+// ============================================
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function showNikolauslaufErgebnisse(ergebnisse) {
+    document.title = 'Ergebnisse - Nikolauslauf 2026';
+    const h1 = document.querySelector('.hero-content h1');
+    if (h1) h1.textContent = 'Ergebnisse';
+    const th = document.querySelector('#results-table thead tr');
+    if (th) th.innerHTML = '<th>Platz</th><th>Team</th><th>Teilnehmer</th><th>Runden</th>';
+
+    if (!ergebnisse.length) {
+        showNoDataMessage('Noch keine Ergebnisse vorhanden.', 4);
+        return;
+    }
+
+    // Namen aus der Anmeldung zuordnen: über Teamname oder (Einzelstarter) über "Vorname Nachname"
+    const norm = s => String(s || '').trim().toLowerCase();
+    const groups = {};
+    allParticipants.forEach(r => {
+        const key = r.OrderID || (r.Vorname + r.Nachname);
+        if (!groups[key]) groups[key] = { team: r.Team || '', typ: r.Typ || 'Team', members: [] };
+        groups[key].members.push(`${r.Vorname} ${r.Nachname}`.trim());
+    });
+    const lookup = {};
+    Object.values(groups).forEach(g => {
+        if (g.team) lookup[norm(g.team)] = g;
+        if (g.members.length === 1) lookup[norm(g.members[0])] = g;
+    });
+
+    const sorted = ergebnisse.slice().sort((a, b) => b.Runden - a.Runden);
+    // Gleiche Rundenzahl = gleicher Platz (1, 1, 3, ...)
+    sorted.forEach((r, i) => {
+        r.platz = (i > 0 && r.Runden === sorted[i - 1].Runden) ? sorted[i - 1].platz : i + 1;
+    });
+
+    const countEl = document.getElementById('participant-count');
+    if (countEl) countEl.textContent = `${sorted.length} Teams/Einzelstarter gewertet`;
+
+    document.getElementById('results-body').innerHTML = sorted.map(r => {
+        const g = lookup[norm(r.Team)];
+        const isSolo = g && g.typ === 'Einzelstarter';
+        const teamCell = escapeHtml(r.Team) + (isSolo ? ' <span style="color:#999;font-weight:400;">(Einzelstarter)</span>' : '');
+        const members = g ? escapeHtml(g.members.join(' & ')) : '';
+        return `
+        <tr>
+            <td>${r.platz}</td>
+            <td>${teamCell}</td>
+            <td>${members}</td>
+            <td><strong>${r.Runden}</strong></td>
+        </tr>`;
     }).join('');
 }
 
@@ -648,10 +713,10 @@ function switchDistance(distance) {
     }
 }
 
-function showNoDataMessage(message) {
+function showNoDataMessage(message, colspanOverride) {
     const tbody = document.getElementById('results-body');
     if (tbody) {
-        const colspan = document.getElementById('ergebnisse-section') ? 6 : 2;
+        const colspan = colspanOverride || (document.getElementById('ergebnisse-section') ? 6 : 2);
         tbody.innerHTML = `<tr><td colspan="${colspan}" style="text-align: center; padding: 40px; color: #666;">${message}</td></tr>`;
     }
 }

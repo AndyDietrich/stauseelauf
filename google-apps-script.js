@@ -188,12 +188,41 @@ function handleDataRequest() {
       return obj;
     });
 
+  // Datenschutz: E-Mail und Stripe-Payment-ID nicht öffentlich ausliefern
+  results.forEach(obj => {
+    delete obj.Email;
+    delete obj['E-Mail'];
+    delete obj.PaymentID;
+    delete obj['Stripe Payment ID'];
+  });
+
   const status = sheet.getRange(PUBLISH_CELL).getValue() || 'FALSE';
 
-  return jsonResponse({
-    status: status,
-    data: results
-  });
+  const response = { status: status, data: results };
+  if (status === 'ERGEBNISLISTE') {
+    response.ergebnisse = getNikolauslaufErgebnisse();
+  }
+  return jsonResponse(response);
+}
+
+// Liest das Blatt "Ergebnisse Nikolauslauf" (Spalten: Team | Runden).
+// Blattname wird tolerant gesucht (z.B. auch "Ergebnise Nikolauslauf").
+function getNikolauslaufErgebnisse() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheets().find(s => /ergebn.*nikolaus/i.test(s.getName()));
+  if (!sheet) return [];
+
+  const data = sheet.getDataRange().getValues();
+  if (data.length < 2) return [];
+  const headers = data[0].map(h => String(h).trim().toLowerCase());
+  const teamIdx = headers.indexOf('team');
+  const rundenIdx = headers.indexOf('runden');
+  if (teamIdx === -1 || rundenIdx === -1) return [];
+
+  return data.slice(1)
+    .filter(row => String(row[teamIdx]).trim() !== '' && String(row[rundenIdx]).trim() !== '')
+    .map(row => ({ Team: String(row[teamIdx]).trim(), Runden: Number(row[rundenIdx]) }))
+    .filter(r => !isNaN(r.Runden));
 }
 
 function handleStatusRequest() {
