@@ -1,0 +1,294 @@
+{
+ "event": "Nikolauslauf 2026",
+ "datum": "2026-12-06",
+ "status": "ERGEBNISLISTE",
+ "ergebnisse": [
+  {
+   "Team": "Turnverein 1858 Kaufbeuren Neugablonz e.V. faster",
+   "Runden": "19",
+   "Platz": "",
+   "Teilnehmer": "Marco Zimmerling & Matteo Köhler",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Vollgaz Boys",
+   "Runden": "19",
+   "Platz": "",
+   "Teilnehmer": "Stefan Settele & Werner Goldhahn",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Garmin: Formverlust",
+   "Runden": "18",
+   "Platz": "",
+   "Teilnehmer": "Bernhard Meier & Valentin Erhardt",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "ZuSchnellLosgelaufen",
+   "Runden": "18",
+   "Platz": "",
+   "Teilnehmer": "Jacob Melder & Yannick Unglert",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "876 Cycling Crew",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Johannes Faßnacht & Christian Püschel",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "JT - Just Turbo",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Jonas Schmid & Tom Zech",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Kaffeeklatsch-Lauf",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Katharina König & Anna-Sophie Winges",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Overthink & Overtake",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Jasmin Gulich & Anja Schwab",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Team Atemnot",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Jasmin Karl & Bettina Karl",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Turnverein 1858 Kaufbeuren Neugablonz e.V.",
+   "Runden": "16",
+   "Platz": "",
+   "Teilnehmer": "Andreas Köhler & Victoria Gieseke",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Die kaputten Hüften",
+   "Runden": "15",
+   "Platz": "",
+   "Teilnehmer": "Julian Müllner & Jan Linder",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Just for fun",
+   "Runden": "15",
+   "Platz": "",
+   "Teilnehmer": "Basti Randelzhofer & Jessi",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Pacemaker",
+   "Runden": "15",
+   "Platz": "",
+   "Teilnehmer": "Alexander Kähler & Thomas Waltenberger",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Renntiere",
+   "Runden": "15",
+   "Platz": "",
+   "Teilnehmer": "Marc Smetana & Nicola Sofie Melderis",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Glühwein-Gazellen",
+   "Runden": "14",
+   "Platz": "",
+   "Teilnehmer": "Miriam Gottwald & Nicole Hackenberg",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Jurassic Runners",
+   "Runden": "14",
+   "Platz": "",
+   "Teilnehmer": "Markus Richter & Thomas Birzele",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Schneesturmsprinter",
+   "Runden": "14",
+   "Platz": "",
+   "Teilnehmer": "Lean Eichler & Jil Täubert",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Die Singer‘s",
+   "Runden": "13",
+   "Platz": "",
+   "Teilnehmer": "Rosi Singer & Manuel Singer",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Gustav-Leutelt -Schule",
+   "Runden": "13",
+   "Platz": "",
+   "Teilnehmer": "Josef Filser-Dietz & Alexandra Fiedler",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Laufis vom TSV Kammlach",
+   "Runden": "13",
+   "Platz": "",
+   "Teilnehmer": "Brigitte Schwab & Laura-Maria Kastello",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "LoJo Locos",
+   "Runden": "13",
+   "Platz": "",
+   "Teilnehmer": "Jo-Ann Baar & Louis Steuermann",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Runners for Spekulatius",
+   "Runden": "13",
+   "Platz": "",
+   "Teilnehmer": "Sandra Ratzinger & Barbara Löber",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Casa 24",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Andi Gebler & Stefanie Schmaus",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Cool Runnings",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Stefan Lindenau & Moritz Lindenau",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Die Wenzels",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Martin Wenzel & Doris Wenzel",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "H-Runner",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Amelie Hauk & Markus Hauk",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Ich bin schnell und sie ist auch dabei",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Matthias Panzer & Annika Basner",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Noch ne Runde",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Thomas Metzeler & Niklas Steiger",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Rosemums",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Tanja Schmalholz & Susan Schropp",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Run Run Rudolph",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Christina-Anna Senser & Anna Straub",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Schwiegermutter im Schlepptau",
+   "Runden": "12",
+   "Platz": "",
+   "Teilnehmer": "Christian Thoma & Andrea Strahl",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Kneippverein Lindau (Einzelstarter)",
+   "Runden": "11",
+   "Platz": "",
+   "Teilnehmer": "Christiane Zirkel",
+   "Einzelstarter": true
+  },
+  {
+   "Team": "Patricia Spazierer",
+   "Runden": "11",
+   "Platz": "",
+   "Teilnehmer": "Patricia Spazierer",
+   "Einzelstarter": true
+  },
+  {
+   "Team": "Andrea Klaunzler",
+   "Runden": "10",
+   "Platz": "",
+   "Teilnehmer": "Andrea Klaunzler",
+   "Einzelstarter": true
+  },
+  {
+   "Team": "Glühwein Gazellen",
+   "Runden": "10",
+   "Platz": "",
+   "Teilnehmer": "Aline von Rüden & Irene Koffler",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Banane",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Emilia Bögl & Lea Reiser",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Die Sutors",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Philipp Sutor & Niklas Sutor",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Fritz-Pro-Max",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Alessandro Iacono & Elias Ritter",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "MaxdDa1982 (Einzelstarter)",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Max Daeschler",
+   "Einzelstarter": true
+  },
+  {
+   "Team": "Schritt Happens",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Michael Hildebrandt & Clara Schmid",
+   "Einzelstarter": false
+  },
+  {
+   "Team": "Turnverein 1858 Kaufbeuren Neugablonz e.V. Rookie",
+   "Runden": "",
+   "Platz": "",
+   "Teilnehmer": "Rafael Schlor & Mira Steckler",
+   "Einzelstarter": false
+  }
+ ]
+}

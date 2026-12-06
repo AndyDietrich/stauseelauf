@@ -50,9 +50,14 @@ document.addEventListener('DOMContentLoaded', function() {
         loadParticipants();
     }
 
-    // Ergebnisse page
+    // Ergebnisse page (Stauseelauf-Archiv)
     if (document.getElementById('ergebnisse-section')) {
         loadResults();
+    }
+
+    // Ergebnisse Nikolauslauf (festes Archiv, wird vom GitHub Action nicht angefasst)
+    if (document.getElementById('nikolaus-ergebnisse-section')) {
+        loadNikolauslaufErgebnisse();
     }
 });
 
@@ -77,9 +82,7 @@ async function checkPublishStatus() {
 
         const navTeilnehmer = document.getElementById('nav-teilnehmer');
         if (navTeilnehmer) {
-            navTeilnehmer.classList.toggle('hidden', status !== 'TEILNEHMERLISTE' && status !== 'ERGEBNISLISTE');
-            const link = navTeilnehmer.querySelector('a');
-            if (link && status === 'ERGEBNISLISTE') link.textContent = 'Ergebnisse Nikolauslauf';
+            navTeilnehmer.classList.toggle('hidden', status !== 'TEILNEHMERLISTE');
         }
     } catch (e) {
         console.error('Error checking publish status:', e);
@@ -362,17 +365,12 @@ async function loadParticipants() {
         const data = await response.json();
 
         const status = data.status || 'FALSE';
-        if (status === 'FALSE') {
-            showNoDataMessage('Die Teilnehmerliste wurde noch nicht veröffentlicht.');
+        if (status !== 'TEILNEHMERLISTE') {
+            showNoDataMessage('Die Teilnehmerliste für den nächsten Lauf wurde noch nicht veröffentlicht.<br><a href="/ergebnisse-nikolauslauf" style="color:#1a5f7a; font-weight:600;">Ergebnisse Nikolauslauf 2026 ansehen →</a>');
             return;
         }
 
         allParticipants = data.data || [];
-
-        if (status === 'ERGEBNISLISTE') {
-            showNikolauslaufErgebnisse(data.ergebnisse || []);
-            return;
-        }
 
         if (allParticipants.length > 0) {
             showParticipants();
@@ -437,13 +435,18 @@ function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function showNikolauslaufErgebnisse(ergebnisse) {
-    document.title = 'Ergebnisse - Nikolauslauf 2026';
-    const h1 = document.querySelector('.hero-content h1');
-    if (h1) h1.textContent = 'Ergebnisse';
-    const th = document.querySelector('#results-table thead tr');
-    if (th) th.innerHTML = '<th>Platz</th><th>Team</th><th>Teilnehmer</th><th>Runden</th>';
+async function loadNikolauslaufErgebnisse() {
+    try {
+        const response = await fetch('data/nikolauslauf-2026-ergebnisse.json', { cache: 'no-cache' });
+        const data = await response.json();
+        showNikolauslaufErgebnisse(data.ergebnisse || []);
+    } catch (e) {
+        console.error('Error loading Nikolauslauf results:', e);
+        showNoDataMessage('Fehler beim Laden der Daten.', 4);
+    }
+}
 
+function showNikolauslaufErgebnisse(ergebnisse) {
     if (!ergebnisse.length) {
         showNoDataMessage('Noch keine Ergebnisse vorhanden.', 4);
         return;
@@ -473,6 +476,8 @@ function showNikolauslaufErgebnisse(ergebnisse) {
         const platz = parseInt(field(row, ['platz', 'platzierung']), 10);
         return {
             Team: field(row, ['team']),
+            Teilnehmer: field(row, ['teilnehmer', 'namen']),
+            Einzelstarter: field(row, ['einzelstarter']) === 'true',
             Runden: isNaN(runden) ? null : runden,
             manuell: isNaN(platz) ? null : platz
         };
@@ -493,10 +498,12 @@ function showNikolauslaufErgebnisse(ergebnisse) {
     if (countEl) countEl.textContent = `${sorted.length} Teams/Einzelstarter gewertet`;
 
     document.getElementById('results-body').innerHTML = sorted.map(r => {
-        const g = lookup[norm(r.Team)];
-        const isSolo = g && g.typ === 'Einzelstarter';
+        const hasSuffix = /\(einzelstarter\)\s*$/i.test(r.Team);
+        const g = lookup[norm(r.Team.replace(/\(einzelstarter\)\s*$/i, ''))];
+        const isSolo = (r.Einzelstarter || (g && g.typ === 'Einzelstarter')) && !hasSuffix;
         const teamCell = escapeHtml(r.Team) + (isSolo ? ' <span style="color:#999;font-weight:400;">(Einzelstarter)</span>' : '');
-        const members = g ? escapeHtml(g.members.join(' & ')) : '';
+        // Namen: bevorzugt aus Spalte "Teilnehmer" im Ergebnisblatt, sonst aus der Anmeldung
+        const members = escapeHtml(r.Teilnehmer || (g ? g.members.join(' & ') : ''));
         return `
         <tr>
             <td>${r.platz}</td>
