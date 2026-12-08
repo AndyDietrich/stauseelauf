@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Nikolauslauf 2026</title>
+    <meta name="description" content="Fotos vom Nikolauslauf 2026 im Kurpark Bad Wörishofen: Start, Strecke, Stimmung und Siegerteams.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kneipp-run.de/galerie-nikolauslauf">
+    <meta property="og:site_name" content="TSV Bad Wörishofen Leichtathletik">
+    <meta property="og:title" content="Galerie – Nikolauslauf 2026">
+    <meta property="og:description" content="Fotos vom Nikolauslauf 2026 im Kurpark Bad Wörishofen.">
+    <meta property="og:image" content="https://kneipp-run.de/images/NikolauslaufHeroBanner2026.jpg">
+    <meta property="og:url" content="https://kneipp-run.de/galerie-nikolauslauf">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <link rel="icon" href="images/logo_tsv_badwoerishofen.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+        @media (max-width: 700px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        }
+        @media (max-width: 420px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #111;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.04); }
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item.is-video { cursor: default; }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 8px 12px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.55));
+            color: #fff;
+            font-size: 0.82rem;
+            pointer-events: none;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #lightbox.open { display: flex; }
+        #lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+        }
+        #lightbox-close {
+            position: absolute;
+            top: 16px; right: 20px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            background: none;
+            border: none;
+            padding: 4px 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container">
+            <a href="/" class="nav-brand">
+                <img src="images/logo_tsv_badwoerishofen.svg" alt="TSV Bad Wörishofen" class="nav-logo">
+                Nikolauslauf 2026
+            </a>
+            <button class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/">Start</a></li>
+                <li class="hidden"><a href="/registration">Anmeldung</a></li>
+                <li id="nav-teilnehmer" class="hidden"><a href="/teilnehmerliste">Teilnehmerliste</a></li>
+                <li><a href="/ergebnisse-nikolauslauf">Ergebnisse Nikolauslauf</a></li>
+                <li><a href="/galerie-nikolauslauf" class="active">Galerie Nikolauslauf</a></li>
+                <li id="nav-ergebnisse"><a href="/ergebnisse">Ergebnisse Stauseelauf</a></li>
+                <li><a href="/galerie">Galerie Stauseelauf</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-image">
+            <img src="images/NikolauslaufHeroBanner2026.jpg" alt="Nikolauslauf 2026 – Startaufstellung im Kurpark">
+        </div>
+        <div class="hero-content">
+            <h1>Galerie</h1>
+            <p class="subtitle">Nikolauslauf 2026 – 6. Dezember 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:10px; padding:20px 24px; margin-bottom:16px; text-align:center;">
+            <strong style="color:#2e7d32; font-size:1.1rem;">Danke an alle Läuferinnen und Läufer, Fans und Helfer des Nikolauslaufs 2026!</strong>
+            <p style="margin:8px 0 0; color:#444;">Als Nächstes folgt der Stauseelauf 2027. <a href="/ergebnisse-nikolauslauf" style="color:#1a5f7a; font-weight:600;">Ergebnisse ansehen →</a></p>
+        </div>
+
+        <section class="info-section">
+            <div class="gallery-grid">
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/01_startaufstellung.jpg')">
+                    <img src="images/galerie-nikolauslauf/01_startaufstellung.jpg" alt="Startaufstellung" loading="lazy">
+                    <div class="gallery-caption">Startaufstellung</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/02_vor_dem_start.jpg')">
+                    <img src="images/galerie-nikolauslauf/02_vor_dem_start.jpg" alt="Letzte Infos vor dem Start" loading="lazy">
+                    <div class="gallery-caption">Letzte Infos vor dem Start</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/03_start.jpg')">
+                    <img src="images/galerie-nikolauslauf/03_start.jpg" alt="Start" loading="lazy">
+                    <div class="gallery-caption">Start</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/04_strecke_kurpark.jpg')">
+                    <img src="images/galerie-nikolauslauf/04_strecke_kurpark.jpg" alt="Unterwegs im Kurpark" loading="lazy">
+                    <div class="gallery-caption">Unterwegs im Kurpark</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/05_unterwegs.jpg')">
+                    <img src="images/galerie-nikolauslauf/05_unterwegs.jpg" style="object-position: center 20%;" alt="Unterwegs" loading="lazy">
+                    <div class="gallery-caption">Unterwegs</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/06_unterwegs.jpg')">
+                    <img src="images/galerie-nikolauslauf/06_unterwegs.jpg" alt="Unterwegs" loading="lazy">
+                    <div class="gallery-caption">Unterwegs</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/07_kleine_begleitung.jpg')">
+                    <img src="images/galerie-nikolauslauf/07_kleine_begleitung.jpg" style="object-position: center 20%;" alt="Mit kleiner Begleitung" loading="lazy">
+                    <div class="gallery-caption">Mit kleiner Begleitung</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/08_gute_laune.jpg')">
+                    <img src="images/galerie-nikolauslauf/08_gute_laune.jpg" alt="Gute Laune trotz Kälte" loading="lazy">
+                    <div class="gallery-caption">Gute Laune trotz Kälte</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/09_fans.jpg')">
+                    <img src="images/galerie-nikolauslauf/09_fans.jpg" alt="Kleine und große Fans" loading="lazy">
+                    <div class="gallery-caption">Kleine und große Fans</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/10_kleine_zuschauerin.jpg')">
+                    <img src="images/galerie-nikolauslauf/10_kleine_zuschauerin.jpg" style="object-position: center 20%;" alt="Kleine Zuschauerin" loading="lazy">
+                    <div class="gallery-caption">Kleine Zuschauerin</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/11_siegerteams.jpg')">
+                    <img src="images/galerie-nikolauslauf/11_siegerteams.jpg" alt="Die schnellsten Teams" loading="lazy">
+                    <div class="gallery-caption">Die schnellsten Teams</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/12_helferteam.jpg')">
+                    <img src="images/galerie-nikolauslauf/12_helferteam.jpg" alt="Unser Helferteam" loading="lazy">
+                    <div class="gallery-caption">Unser Helferteam</div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/galerie-nikolauslauf/13_punsch_und_schoko_nikolaus.jpg')">
+                    <img src="images/galerie-nikolauslauf/13_punsch_und_schoko_nikolaus.jpg" alt="Punsch &amp; Schoko-Nikoläuse" loading="lazy">
+                    <div class="gallery-caption">Punsch &amp; Schoko-Nikoläuse</div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <button id="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 TSV Bad Wörishofen - Leichtathletik</p>
+            <p>
+                <a href="https://www.tsv-bw.de" target="_blank">www.tsv-bw.de</a>
+                &nbsp;·&nbsp;
+                <a href="https://www.tsv-bw.de/impressum/" target="_blank">Impressum</a>
+                &nbsp;·&nbsp;
+                <a href="https://www.tsv-bw.de/datenschutz/" target="_blank">Datenschutz</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.getElementById('lightbox-img').src = '';
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+</html>

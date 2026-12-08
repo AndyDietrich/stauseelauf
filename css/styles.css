@@ -145,6 +145,11 @@ body {
     object-position: center;
 }
 
+/* Nikolauslauf-Banner: Köpfe der Startaufstellung sichtbar halten */
+.hero-image img[src*="NikolauslaufHeroBanner2026"] {
+    object-position: 50% 28%;
+}
+
 .hero-logo {
     position: absolute;
     top: 20px;
